@@ -1,0 +1,77 @@
+@import "tailwindcss";
+
+:root {
+  --background: #fffefb;
+  --surface: #f7f1e6;
+  --surface-elevated: #ffffff;
+  --foreground: #18181b;
+  --muted: #57534e;
+  --accent: #c99a4e;
+  --accent-hover: #b28236;
+  --accent-soft: #f0e3cc;
+  --border: #ebe2d3;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-soft: var(--accent-soft);
+  --color-border: var(--border);
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Playfair Display", ui-serif, Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+/* Smooth edge fade for bottom-anchored hero portrait (no circle) */
+.hero-portrait-fade {
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    rgba(0, 0, 0, 0.85) 18%,
+    #000 32%,
+    #000 88%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    rgba(0, 0, 0, 0.85) 18%,
+    #000 32%,
+    #000 88%,
+    transparent 100%
+  );
+}
+
+/* Subtle dot-grid pattern matching editorial backdrop */
+.bg-dot-grid {
+  background-image: radial-gradient(#dfd4c1 1.25px, transparent 1.25px);
+  background-size: 18px 18px;
+}
