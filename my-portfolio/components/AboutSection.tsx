@@ -1,216 +1,269 @@
 "use client";
 
-import { useState } from "react";
+import type { ReactNode } from "react";
+import { ArrowUpRight, Cloud, Gauge, Laptop } from "lucide-react";
+import { useLenisScroll } from "./LenisProvider";
 import {
-  ArrowRight,
-  Award,
-  Cloud,
-  Code2,
-  Database,
-  Globe,
-  Layers,
-  Lightbulb,
-  Users,
-} from "lucide-react";
+  AngularIcon,
+  AwsIcon,
+  DjangoIcon,
+  DockerIcon,
+  FastApiIcon,
+  MongoIcon,
+  MySqlIcon,
+  PostgresIcon,
+  PythonIcon,
+} from "./TechIcons";
 
-const HIGHLIGHTS = [
-  { icon: Code2, lines: ["Full-Stack", "Development"] },
-  { icon: Cloud, lines: ["Cloud &", "DevOps"] },
-  { icon: Lightbulb, lines: ["Problem", "Solving"] },
-  { icon: Users, lines: ["Team", "Collaboration"] },
+const WHAT_I_DO = [
+  {
+    index: "01",
+    icon: Laptop,
+    title: "Full-Stack Development",
+    tags: "Python · Django · FastAPI · Angular",
+  },
+  {
+    index: "02",
+    icon: Cloud,
+    title: "Cloud & DevOps",
+    tags: "AWS · Docker · Jenkins · CI/CD",
+  },
+  {
+    index: "03",
+    icon: Gauge,
+    title: "Scalable Solutions",
+    tags: "REST APIs · Microservices · WebSockets",
+  },
 ];
 
+const TECH_STACK: { label: string; icon: ReactNode }[] = [
+  { label: "Python", icon: <PythonIcon /> },
+  { label: "Django", icon: <DjangoIcon /> },
+  { label: "Angular", icon: <AngularIcon /> },
+  { label: "AWS", icon: <AwsIcon /> },
+  { label: "Docker", icon: <DockerIcon /> },
+  { label: "FastAPI", icon: <FastApiIcon /> },
+  { label: "PostgreSQL", icon: <PostgresIcon /> },
+  { label: "MySQL", icon: <MySqlIcon /> },
+  { label: "MongoDB", icon: <MongoIcon /> },
+];
+
+// Plain text lists on purpose: easy for ATS parsers and recruiters to scan.
 const SKILL_GROUPS = [
+  { title: "Languages", items: ["Python", "JavaScript", "HTML5", "CSS3"] },
   {
-    title: "Backend & APIs",
-    icon: Code2,
-    items: [
-      "Python",
-      "Django",
-      "Django REST Framework",
-      "FastAPI",
-      "REST APIs",
-      "WebSockets",
-      "Microservices",
-      "JWT / RBAC / OAuth2",
-    ],
+    title: "Frameworks",
+    items: ["Django", "FastAPI", "Angular", "Bootstrap", "Flask"],
   },
   {
-    title: "Frontend Frameworks",
-    icon: Layers,
-    items: [
-      "Angular",
-      "Next.js",
-      "React",
-      "TypeScript",
-      "JavaScript",
-      "Tailwind CSS",
-      "Bootstrap",
-      "HTML5 & CSS3",
-    ],
+    title: "Databases",
+    items: ["MySQL", "PostgreSQL", "MongoDB", "SQLite"],
   },
   {
-    title: "Databases & Caching",
-    icon: Database,
-    items: ["PostgreSQL", "MySQL", "MongoDB", "Redis", "Query Optimization"],
-  },
-  {
-    title: "Cloud, DevOps & ML",
-    icon: Cloud,
+    title: "Cloud & DevOps",
     items: [
-      "AWS (EC2, RDS, ALB, Lightsail)",
-      "Docker",
+      "AWS EC2",
+      "AWS Lightsail",
       "Jenkins",
+      "Docker",
       "GitHub Actions",
       "CI/CD Pipelines",
-      "Nginx & Linux",
-      "Selenium & Playwright",
-      "Scikit-learn & Pandas",
     ],
   },
+  {
+    title: "Architecture",
+    items: ["REST APIs", "WebSockets", "Microservices"],
+  },
+  {
+    title: "Automation",
+    items: ["Selenium", "Playwright", "BeautifulSoup", "PyAutoGUI"],
+  },
+  { title: "ML", items: ["Scikit-learn", "Pandas", "Matplotlib"] },
+  { title: "Security", items: ["JWT", "RBAC", "OAuth2"] },
 ];
 
 export function AboutSection() {
-  const [open, setOpen] = useState(false);
+  const { scrollTo } = useLenisScroll();
 
   return (
-    <section id="about" className="relative bg-white py-16 lg:py-24">
-      <div className="w-full px-6 lg:px-[6vw]">
-        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
-          <div className="lg:col-span-5">
-            <div className="flex items-center gap-4">
-              <span className="font-serif text-xl text-accent">01.</span>
-              <span className="h-px w-20 bg-accent/70" />
-            </div>
-            <h2 className="mt-2 font-serif text-4xl font-medium tracking-tight text-foreground sm:text-5xl">
-              About <span className="text-accent">Me</span>
-            </h2>
-            <p className="mt-4 max-w-lg text-base leading-relaxed text-muted">
-              I&apos;m a Full Stack Software Engineer with 3+ years of
-              experience building scalable web applications with Angular, Django
-              and FastAPI. I manage AWS deployments, Docker and CI/CD pipelines,
-              and build automation with Selenium, Playwright and AI/ML tools.
+    <section
+      id="about"
+      className="relative border-b border-white/[0.08] bg-[#0c0c0e]"
+    >
+      {/* Top Architectural Header Strip */}
+      <div className="mx-auto flex max-w-[1400px] flex-wrap items-center justify-between gap-4 border-b border-white/[0.08] px-6 py-5 sm:px-10 lg:px-14">
+        <div className="flex items-center gap-3">
+          <span className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-foreground">
+            About &amp; Capabilities
+          </span>
+          <span className="font-mono text-xs text-muted">(01)</span>
+        </div>
+
+        <div className="flex items-center gap-2.5">
+          <span className="rounded-full border border-white/[0.09] bg-white/[0.02] px-3.5 py-1 font-mono text-[10px] uppercase tracking-[0.14em] text-muted">
+            EXP // 3.8+ YRS
+          </span>
+          <span className="rounded-full border border-white/[0.09] bg-white/[0.02] px-3.5 py-1 font-mono text-[10px] uppercase tracking-[0.14em] text-muted">
+            CLIENTS // 6+ DELIVERED
+          </span>
+        </div>
+      </div>
+
+      {/* Row 1: Bio & Stats | What I Do */}
+      <div className="mx-auto grid max-w-[1400px] grid-cols-1 border-b border-white/[0.08] lg:grid-cols-12 lg:divide-x lg:divide-white/[0.08]">
+        {/* Left */}
+        <div className="lg:col-span-7 flex flex-col justify-between px-6 py-12 sm:px-10 lg:px-14 lg:py-16">
+          <div>
+            <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-accent">
+              Engineering Profile
             </p>
-            <button
-              type="button"
-              onClick={() => setOpen(!open)}
-              aria-expanded={open}
-              aria-controls="about-details"
-              className="mt-7 inline-flex cursor-pointer items-center gap-2.5 rounded-full border border-accent/50 px-7 py-3 text-sm font-semibold text-foreground transition-all duration-200 hover:-translate-y-0.5 hover:border-accent"
-            >
-              {open ? "Show Less" : "Know More"}
-              <ArrowRight
-                className={`h-4 w-4 transition-transform ${open ? "-rotate-90" : ""}`}
-              />
-            </button>
+
+            <h2 className="mt-4 text-3xl font-bold uppercase leading-[1.08] tracking-[-0.02em] text-foreground sm:text-4xl lg:text-[2.75rem]">
+              Bridging Ideas With{" "}
+              <span className="text-accent">Scalable Technology.</span>
+            </h2>
+
+            <p className="mt-6 max-w-2xl text-sm leading-relaxed text-muted sm:text-base">
+              I&apos;m Gokul Gopan, a Python Full-Stack Software Engineer with
+              3.8+ years of experience building, deploying, and scaling
+              production web applications using Django, FastAPI, Angular,
+              Next.js, and AWS. I design REST APIs, CI/CD pipelines, and
+              automation systems that improve reliability and performance in
+              high-traffic environments.
+            </p>
           </div>
 
-          <div className="grid grid-cols-2 gap-y-8 rounded-2xl border border-border/60 bg-surface/50 py-8 sm:grid-cols-4 lg:col-span-7">
-            {HIGHLIGHTS.map(({ icon: Icon, lines }) => (
+          {/* Stats Strip */}
+          <div className="mt-10 grid grid-cols-1 gap-6 border-t border-white/[0.08] pt-8 sm:grid-cols-3">
+            <div>
+              <p className="font-mono text-2xl font-bold text-foreground">
+                3.8+
+              </p>
+              <p className="mt-1 font-mono text-[11px] uppercase tracking-[0.12em] text-muted">
+                Years Experience
+              </p>
+            </div>
+            <div className="sm:border-l sm:border-white/[0.08] sm:pl-6">
+              <p className="font-mono text-2xl font-bold text-foreground">6+</p>
+              <p className="mt-1 font-mono text-[11px] uppercase tracking-[0.12em] text-muted">
+                Client Engagements
+              </p>
+            </div>
+            <div className="sm:border-l sm:border-white/[0.08] sm:pl-6">
+              <p className="font-mono text-2xl font-bold text-accent">
+                AWS &amp; Docker
+              </p>
+              <p className="mt-1 font-mono text-[11px] uppercase tracking-[0.12em] text-muted">
+                Cloud Expertise
+              </p>
+            </div>
+          </div>
+        </div>
+
+        {/* Right: What I Do */}
+        <div className="lg:col-span-5 flex flex-col justify-between bg-[#101013] px-6 py-12 sm:px-10 lg:px-12 lg:py-16">
+          <div>
+            <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted">
+              What I Do
+            </p>
+
+            <ul className="mt-6 space-y-4">
+              {WHAT_I_DO.map(({ index, icon: Icon, title, tags }) => (
+                <li
+                  key={title}
+                  className="flex items-center gap-4 rounded-2xl border border-white/[0.08] bg-[#141418] p-4 transition-colors duration-200 hover:border-accent/40"
+                >
+                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-white/[0.08] bg-white/[0.03] text-accent">
+                    <Icon className="h-5 w-5" strokeWidth={1.6} />
+                  </span>
+                  <div className="min-w-0">
+                    <p className="text-sm font-semibold uppercase tracking-wide text-foreground">
+                      <span className="mr-2 font-mono text-xs text-accent">
+                        {index} /
+                      </span>
+                      {title}
+                    </p>
+                    <p className="mt-1 font-mono text-[11px] tracking-wide text-muted">
+                      {tags}
+                    </p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <button
+            type="button"
+            onClick={() => scrollTo("#projects")}
+            className="mt-8 inline-flex w-fit cursor-pointer items-center gap-2.5 rounded-full bg-foreground px-6 py-3 text-xs font-semibold uppercase tracking-[0.1em] text-[#0c0c0e] transition-all duration-200 hover:-translate-y-0.5 hover:bg-white"
+          >
+            <span>Explore My Work</span>
+            <ArrowUpRight className="h-4 w-4 text-accent" />
+          </button>
+        </div>
+      </div>
+
+      {/* Row 2: Tech Stack Card + Technical Skills Grid */}
+      <div className="mx-auto grid max-w-[1400px] grid-cols-1 gap-10 px-6 py-12 sm:px-10 lg:grid-cols-[360px_1fr] lg:px-14 lg:py-16">
+        {/* Core Tech Stack Card */}
+        <div className="rounded-2xl border border-white/[0.09] bg-[#141417] p-6">
+          <div className="flex items-center justify-between border-b border-white/[0.08] pb-4">
+            <h3 className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-foreground">
+              Core Tech Stack
+            </h3>
+            <span className="h-2 w-2 rounded-full bg-accent shadow-[0_0_8px_#d98245]" />
+          </div>
+
+          <div className="mt-6 grid grid-cols-3 gap-3">
+            {TECH_STACK.map(({ label, icon }) => (
               <div
-                key={lines.join(" ")}
-                className="flex flex-col items-center px-3 text-center sm:border-l sm:border-border sm:first:border-l-0"
+                key={label}
+                className="flex flex-col items-center gap-2.5 rounded-xl border border-white/[0.06] bg-white/[0.02] px-2 py-4 transition-all duration-200 hover:-translate-y-0.5 hover:border-accent/40"
               >
-                <Icon className="h-9 w-9 text-accent" strokeWidth={1.5} />
-                <p className="mt-4 text-sm font-medium leading-relaxed text-foreground">
-                  {lines[0]}
-                  <br />
-                  {lines[1]}
-                </p>
+                <div className="flex h-9 items-center justify-center">
+                  {icon}
+                </div>
+                <span className="font-mono text-[11px] text-muted">
+                  {label}
+                </span>
               </div>
             ))}
           </div>
         </div>
 
-        <div id="about-details" hidden={!open} className="mt-12">
-          {/* Skills Grid */}
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-            {SKILL_GROUPS.map((group) => {
-              const Icon = group.icon;
-              return (
-                <div
-                  key={group.title}
-                  className="rounded-2xl border border-border bg-background p-6 shadow-[0_4px_20px_rgba(26,26,26,0.02)] transition-all duration-200 hover:border-accent/45"
-                >
-                  <div className="mb-4 flex items-center gap-3">
-                    <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-accent-soft/65 text-accent">
-                      <Icon className="h-5 w-5" />
+        {/* Technical Skills by Category */}
+        <div>
+          <div className="flex items-center justify-between">
+            <h3 className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-foreground">
+              Technical <span className="text-accent">Skills Matrix</span>
+            </h3>
+            <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-muted">
+              8 Categories
+            </span>
+          </div>
+
+          <dl className="mt-6 grid grid-cols-1 gap-x-10 gap-y-6 sm:grid-cols-2">
+            {SKILL_GROUPS.map((group) => (
+              <div
+                key={group.title}
+                className="border-b border-white/[0.08] pb-5"
+              >
+                <dt className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-accent">
+                  {group.title}
+                </dt>
+                <dd className="mt-2.5 flex flex-wrap gap-2">
+                  {group.items.map((item) => (
+                    <span
+                      key={item}
+                      className="rounded-full border border-white/[0.1] bg-white/[0.03] px-3 py-1 text-xs font-medium text-foreground/90 transition-colors hover:border-accent/45"
+                    >
+                      {item}
                     </span>
-                    <h3 className="text-base font-semibold text-foreground">
-                      {group.title}
-                    </h3>
-                  </div>
-                  <div className="flex flex-wrap gap-2">
-                    {group.items.map((skill) => (
-                      <span
-                        key={skill}
-                        className="rounded-full border border-border bg-surface/60 px-3 py-1 text-xs font-medium text-foreground/85"
-                      >
-                        {skill}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-
-          {/* Highlights: Client Collaboration, Languages, Awards */}
-          <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2">
-            <div className="rounded-2xl border border-border bg-background p-6">
-              <div className="mb-3 flex items-center gap-2.5">
-                <Globe className="h-4 w-4 text-accent" />
-                <h3 className="text-sm font-semibold uppercase tracking-wider text-foreground">
-                  Client Delivery &amp; Languages
-                </h3>
+                  ))}
+                </dd>
               </div>
-              <p className="text-sm leading-relaxed text-muted">
-                Experienced in leading client meetings, requirement discovery,
-                Agile/Scrum sprints, and mentoring 6+ junior developers across
-                6+ outsourcing engagements.
-              </p>
-              <div className="mt-4 flex flex-wrap gap-2">
-                <span className="rounded-full bg-surface px-3 py-1 text-xs font-medium text-foreground">
-                  English — Professional
-                </span>
-                <span className="rounded-full bg-surface px-3 py-1 text-xs font-medium text-foreground">
-                  German — B1
-                </span>
-                <span className="rounded-full bg-surface px-3 py-1 text-xs font-medium text-foreground">
-                  Malayalam — Native
-                </span>
-              </div>
-            </div>
-
-            <div className="rounded-2xl border border-border bg-background p-6">
-              <div className="mb-3 flex items-center gap-2.5">
-                <Award className="h-4 w-4 text-accent" />
-                <h3 className="text-sm font-semibold uppercase tracking-wider text-foreground">
-                  Recognition &amp; Education
-                </h3>
-              </div>
-              <ul className="space-y-1.5 text-sm text-muted">
-                <li>
-                  <span className="font-medium text-foreground">
-                    Engagement Champion (2025 &amp; 2026)
-                  </span>{" "}
-                  &amp; Newbie of the Quarter (2023)
-                </li>
-                <li>
-                  <span className="font-medium text-foreground">
-                    B.Sc. Computer Science
-                  </span>{" "}
-                  — IGNOU (2026 – Present)
-                </li>
-                <li>
-                  <span className="font-medium text-foreground">
-                    Diploma in Computer Engineering
-                  </span>{" "}
-                  — Govt. Polytechnic College, Neyyattinkara
-                </li>
-              </ul>
-            </div>
-          </div>
+            ))}
+          </dl>
         </div>
       </div>
     </section>

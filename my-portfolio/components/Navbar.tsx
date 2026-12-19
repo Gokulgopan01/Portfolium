@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { ArrowRight, Menu, X } from "lucide-react";
+import { ArrowUpRight, Menu, X } from "lucide-react";
 import { useLenisScroll } from "./LenisProvider";
 
 const NAV_ITEMS = [
@@ -45,31 +45,32 @@ export function Navbar() {
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+      className={`fixed top-0 left-0 right-0 z-50 border-b border-white/[0.08] transition-all duration-300 ${
         scrolled
-          ? "bg-background/90 backdrop-blur-md border-b border-border/80 shadow-[0_2px_20px_rgba(26,26,26,0.04)]"
-          : "bg-transparent"
+          ? "bg-[#0c0c0e]/90 backdrop-blur-md"
+          : "bg-[#0c0c0e]/75 backdrop-blur-sm"
       }`}
     >
-      <nav className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4 lg:px-10">
-        {/* GG Monogram Logo */}
-        <button
-          type="button"
-          onClick={() => handleNavClick("home")}
-          aria-label="Gokul Gopan Home"
-          className="group relative flex items-center gap-1.5 text-left focus:outline-none"
-        >
-          <span className="font-serif text-2xl font-bold tracking-tight text-foreground">
-            G<span className="text-accent">G</span>
+      <nav className="mx-auto flex max-w-[1400px] items-center justify-between px-6 py-4 lg:px-10">
+        {/* Left: Brand + Availability Pill */}
+        <div className="flex items-center gap-4">
+          <button
+            type="button"
+            onClick={() => handleNavClick("home")}
+            aria-label="Gokul Gopan Home"
+            className="text-left text-sm font-bold uppercase tracking-[0.08em] text-foreground transition-colors hover:text-accent cursor-pointer"
+          >
+            Gokul Gopan
+          </button>
+
+          <span className="hidden sm:inline-flex items-center gap-2 rounded-full border border-white/[0.1] bg-white/[0.03] px-3 py-1 font-mono text-[10px] uppercase tracking-[0.14em] text-muted">
+            <span className="h-1.5 w-1.5 rounded-full bg-accent shadow-[0_0_8px_#d98245]" />
+            Available for Work
           </span>
-          <span
-            aria-hidden="true"
-            className="absolute -bottom-0.5 left-0 h-[2px] w-7 rounded-full bg-gradient-to-r from-accent to-accent-soft transition-all duration-300 group-hover:w-full"
-          />
-        </button>
+        </div>
 
         {/* Center Navigation Links */}
-        <ul className="hidden md:flex items-center gap-8">
+        <ul className="hidden md:flex items-center gap-7">
           {NAV_ITEMS.map((item) => {
             const isActive = activeId === item.id;
             return (
@@ -77,7 +78,7 @@ export function Navbar() {
                 <button
                   type="button"
                   onClick={() => handleNavClick(item.id)}
-                  className={`relative py-1.5 text-sm font-medium transition-colors duration-200 cursor-pointer ${
+                  className={`relative py-1 text-[11px] font-medium uppercase tracking-[0.14em] transition-colors duration-200 cursor-pointer ${
                     isActive
                       ? "text-foreground"
                       : "text-muted hover:text-foreground"
@@ -85,7 +86,7 @@ export function Navbar() {
                 >
                   {item.label}
                   <span
-                    className={`absolute bottom-0 left-0 h-[2px] rounded-full bg-accent transition-all duration-300 ${
+                    className={`absolute -bottom-0.5 left-0 h-[1.5px] bg-accent transition-all duration-300 ${
                       isActive ? "w-full opacity-100" : "w-0 opacity-0"
                     }`}
                   />
@@ -100,10 +101,10 @@ export function Navbar() {
           <button
             type="button"
             onClick={() => handleNavClick("contact")}
-            className="inline-flex items-center gap-2 rounded-full border border-accent/45 bg-background/80 px-5 py-2 text-sm font-medium text-foreground transition-all duration-200 hover:border-accent hover:bg-accent hover:text-white cursor-pointer"
+            className="inline-flex items-center gap-2 rounded-full border border-accent/45 bg-white/[0.02] px-4 py-2 font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-foreground transition-all duration-200 hover:border-accent hover:bg-accent/10 cursor-pointer"
           >
-            <span>Let&apos;s Talk</span>
-            <ArrowRight className="h-3.5 w-3.5" />
+            <span>Let&apos;s Work Together</span>
+            <ArrowUpRight className="h-3.5 w-3.5 text-accent" />
           </button>
         </div>
 
@@ -112,7 +113,7 @@ export function Navbar() {
           type="button"
           onClick={() => setMobileOpen((prev) => !prev)}
           aria-label={mobileOpen ? "Close menu" : "Open menu"}
-          className="md:hidden inline-flex items-center justify-center rounded-full border border-border p-2 text-foreground"
+          className="md:hidden inline-flex items-center justify-center rounded-full border border-white/[0.12] p-2 text-foreground"
         >
           {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
         </button>
@@ -120,7 +121,7 @@ export function Navbar() {
 
       {/* Mobile Dropdown */}
       {mobileOpen && (
-        <div className="md:hidden border-b border-border bg-background/95 backdrop-blur-md px-6 pb-6 pt-2">
+        <div className="md:hidden border-t border-white/[0.08] bg-[#0c0c0e]/95 backdrop-blur-md px-6 pb-6 pt-3">
           <ul className="flex flex-col gap-3">
             {NAV_ITEMS.map((item) => {
               const isActive = activeId === item.id;
@@ -129,7 +130,7 @@ export function Navbar() {
                   <button
                     type="button"
                     onClick={() => handleNavClick(item.id)}
-                    className={`w-full text-left py-2 text-base font-medium transition-colors ${
+                    className={`w-full text-left py-2 text-xs font-medium uppercase tracking-[0.14em] transition-colors ${
                       isActive ? "text-accent" : "text-foreground"
                     }`}
                   >
@@ -142,10 +143,10 @@ export function Navbar() {
               <button
                 type="button"
                 onClick={() => handleNavClick("contact")}
-                className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-accent px-5 py-2.5 text-sm font-medium text-white"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-accent/50 bg-accent/10 px-5 py-2.5 font-mono text-xs font-medium uppercase tracking-[0.12em] text-foreground"
               >
-                <span>Let&apos;s Talk</span>
-                <ArrowRight className="h-4 w-4" />
+                <span>Let&apos;s Work Together</span>
+                <ArrowUpRight className="h-4 w-4 text-accent" />
               </button>
             </li>
           </ul>
