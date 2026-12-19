@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { ArrowDown, Download, Mail, ArrowUpRight } from "lucide-react";
+import { ArrowDown, Download, Mail } from "lucide-react";
 import { GitHubIcon, LinkedInIcon } from "./BrandIcons";
 import { useLenisScroll } from "./LenisProvider";
 
@@ -94,70 +94,23 @@ export function HeroSection() {
           </div>
         </div>
 
-        {/* Right Column: Dark Architectural Stage with Portrait & Layered Cards */}
-        <div className="bg-arch-grid relative flex min-h-[460px] items-center justify-center overflow-hidden px-6 py-14 sm:px-10 lg:min-h-[600px]">
-          {/* Soft warm copper ambient glow behind centerpiece */}
+        {/* Right Column: Direct Cutout Portrait on Dark Architectural Grid */}
+        <div className="bg-arch-grid relative flex min-h-[440px] items-end justify-center overflow-hidden px-6 pt-10 sm:px-10 lg:min-h-[600px]">
+          {/* Soft warm copper ambient glow behind portrait */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute left-1/2 top-1/2 h-[360px] w-[360px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent/15 blur-[110px]"
+            className="pointer-events-none absolute left-1/2 top-1/2 h-[380px] w-[380px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent/15 blur-[120px]"
           />
 
-          <div className="relative flex w-full max-w-[460px] items-center justify-center">
-            {/* Main Centerpiece Dark Showcase Card */}
-            <div className="relative h-[400px] w-[280px] overflow-hidden rounded-[28px] border border-white/[0.12] bg-gradient-to-b from-[#18181d] to-[#0e0e11] shadow-[0_24px_70px_rgba(0,0,0,0.65)] sm:h-[440px] sm:w-[310px]">
-              {/* Top status bar inside card */}
-              <div className="relative z-10 flex items-center justify-between border-b border-white/[0.06] px-5 py-3.5">
-                <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-foreground/90">
-                  Gokul Gopan
-                </span>
-                <span className="h-2 w-2 rounded-full bg-accent shadow-[0_0_8px_#d98245]" />
-              </div>
-
-              {/* Portrait sitting cleanly inside dark card */}
-              <div className="relative h-[calc(100%-44px)] w-full">
-                <Image
-                  src={PHOTO_SRC}
-                  alt="Gokul Gopan — Software Engineer & Full Stack Developer"
-                  fill
-                  priority
-                  sizes="(max-width: 640px) 280px, 310px"
-                  className="object-cover object-top brightness-[0.96] contrast-[1.04]"
-                />
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#0e0e11] via-[#0e0e11]/60 to-transparent"
-                />
-              </div>
-            </div>
-
-            {/* Floating Bottom-Left Glass Card (matching reference) */}
-            <button
-              type="button"
-              onClick={() => scrollTo("#projects")}
-              className="absolute -bottom-3 left-0 z-20 hidden sm:flex flex-col items-start rounded-2xl border border-white/[0.12] bg-[#141418]/90 px-4 py-3.5 text-left backdrop-blur-md shadow-[0_16px_40px_rgba(0,0,0,0.55)] transition-transform duration-200 hover:-translate-y-1 cursor-pointer"
-            >
-              <span className="font-mono text-[9px] uppercase tracking-[0.14em] text-accent">
-                Selected Work:
-              </span>
-              <span className="mt-1 flex items-center gap-1.5 text-sm font-semibold uppercase tracking-wide text-foreground">
-                Tail Cart <ArrowUpRight className="h-3.5 w-3.5 text-muted" />
-              </span>
-              <span className="mt-0.5 font-mono text-[10px] uppercase tracking-[0.1em] text-muted">
-                Django · Angular · AWS
-              </span>
-            </button>
-
-            {/* Floating Top-Right Glass Card (matching reference) */}
-            <div className="absolute right-0 top-10 z-20 hidden sm:flex flex-col rounded-2xl border border-white/[0.12] bg-[#141418]/90 px-4 py-3.5 backdrop-blur-md shadow-[0_16px_40px_rgba(0,0,0,0.55)]">
-              <span className="font-mono text-[9px] uppercase tracking-[0.14em] text-muted">
-                Core Stack
-              </span>
-              <span className="mt-1 text-xs font-semibold uppercase tracking-wider text-foreground">
-                Python · FastAPI · Next.js
-              </span>
-              <span className="mt-1.5 h-[2px] w-12 rounded-full bg-accent/80" />
-            </div>
-          </div>
+          <Image
+            src={PHOTO_SRC}
+            alt="Gokul Gopan — Software Engineer & Full Stack Developer"
+            width={900}
+            height={1100}
+            priority
+            sizes="(max-width: 1024px) 100vw, 560px"
+            className="relative z-10 h-[420px] w-auto max-w-full object-contain object-bottom sm:h-[500px] lg:h-[min(82vh,620px)]"
+          />
         </div>
       </div>
     </section>
