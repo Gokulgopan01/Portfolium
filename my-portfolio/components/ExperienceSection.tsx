@@ -81,7 +81,7 @@ function Timeline({
   highlightFirst?: boolean;
 }) {
   return (
-    <div className="relative space-y-6 before:absolute before:bottom-3 before:left-[15px] before:top-3 before:w-[1.5px] before:bg-gradient-to-b before:from-accent before:via-white/[0.12] before:to-transparent md:before:left-[19px]">
+    <div className="relative space-y-5 before:absolute before:bottom-3 before:left-[13px] before:top-3 before:w-[1.5px] before:bg-gradient-to-b before:from-accent before:via-white/[0.12] before:to-transparent sm:space-y-6 sm:before:left-[15px] md:before:left-[19px]">
       {items.map((item, index) => {
         const current = highlightFirst && index === 0;
         const number = String(index + 1).padStart(2, "0");
@@ -89,24 +89,24 @@ function Timeline({
         return (
           <div
             key={`${item.title}-${item.org}`}
-            className="relative pl-11 md:pl-14"
+            className="relative pl-9 sm:pl-11 md:pl-14"
           >
             {/* Timeline marker */}
             <span
-              className={`absolute left-0 top-1.5 flex h-8 w-8 items-center justify-center rounded-full border md:h-10 md:w-10 ${
+              className={`absolute left-0 top-1.5 flex h-7 w-7 items-center justify-center rounded-full border sm:h-8 sm:w-8 md:h-10 md:w-10 ${
                 current
-                  ? "border-accent bg-accent text-[#0c0c0e] shadow-[0_0_0_5px_rgba(217,130,69,0.18)]"
+                  ? "border-accent bg-accent text-[#0c0c0e] shadow-[0_0_0_4px_rgba(217,130,69,0.18)]"
                   : "border-white/[0.14] bg-[#141417] text-accent"
               }`}
             >
-              <Icon className="h-4 w-4" />
+              <Icon className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
             </span>
 
-            <div className="rounded-2xl border border-white/[0.09] bg-[#141417] p-6 transition-all duration-300 hover:border-accent/45 sm:p-7">
+            <div className="rounded-2xl border border-white/[0.09] bg-[#141417] p-4 transition-all duration-300 hover:border-accent/45 sm:p-6 lg:p-7">
               <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
                 <div>
-                  <div className="flex flex-wrap items-center gap-3">
-                    <h3 className="text-lg font-bold uppercase tracking-wide text-foreground sm:text-xl">
+                  <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
+                    <h3 className="text-base font-bold uppercase tracking-wide text-foreground sm:text-lg lg:text-xl">
                       <span className="mr-2 font-mono text-sm text-accent">
                         {number} /
                       </span>
@@ -168,7 +168,7 @@ export function ExperienceSection() {
       className="relative border-b border-white/[0.08] bg-[#0c0c0e]"
     >
       {/* Top Architectural Header Strip */}
-      <div className="mx-auto flex max-w-[1400px] flex-wrap items-center justify-between gap-4 border-b border-white/[0.08] px-6 py-5 sm:px-10 lg:px-14">
+      <div className="mx-auto flex max-w-[1400px] flex-wrap items-center justify-between gap-3 border-b border-white/[0.08] px-4 py-4 sm:gap-4 sm:px-10 sm:py-5 lg:px-14">
         <div className="flex items-center gap-3">
           <span className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-foreground">
             Career Journey
@@ -186,12 +186,12 @@ export function ExperienceSection() {
         </div>
       </div>
 
-      <div className="mx-auto max-w-[1400px] px-6 py-12 sm:px-10 lg:px-14 lg:py-16">
-        <div className="mb-10">
-          <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-accent">
+      <div className="mx-auto max-w-[1400px] px-4 py-10 sm:px-10 sm:py-12 lg:px-14 lg:py-16">
+        <div className="mb-8 sm:mb-10">
+          <p className="font-mono text-[10px] uppercase tracking-[0.15em] text-accent sm:text-[11px] sm:tracking-[0.16em]">
             Professional Timeline
           </p>
-          <h2 className="mt-3 text-3xl font-bold uppercase tracking-[-0.02em] text-foreground sm:text-4xl lg:text-[2.75rem]">
+          <h2 className="mt-2.5 text-[1.75rem] font-bold uppercase tracking-[-0.02em] text-foreground sm:mt-3 sm:text-4xl lg:text-[2.75rem]">
             Work <span className="text-accent">Experience.</span>
           </h2>
         </div>

@@ -1,13 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import {
-  Mail,
-  MapPin,
-  Phone,
-  Send,
-  CheckCircle2,
-} from "lucide-react";
+import { Mail, MapPin, Phone, Send, CheckCircle2 } from "lucide-react";
 import { GitHubIcon, LinkedInIcon } from "./BrandIcons";
 
 export function ContactSection() {
@@ -29,18 +23,32 @@ export function ContactSection() {
   };
 
   return (
-    <section id="contact" className="relative py-20 lg:py-28">
-      <div className="mx-auto max-w-6xl px-6 lg:px-10">
-        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
+    <section id="contact" className="relative bg-[#0c0c0e]">
+      {/* Top Architectural Header Strip */}
+      <div className="mx-auto flex max-w-[1400px] flex-wrap items-center justify-between gap-3 border-b border-white/[0.08] px-4 py-4 sm:gap-4 sm:px-10 sm:py-5 lg:px-14">
+        <div className="flex items-center gap-3">
+          <span className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-foreground">
+            Contact &amp; Inquiries
+          </span>
+          <span className="font-mono text-xs text-muted">(05)</span>
+        </div>
+
+        <span className="rounded-full border border-white/[0.09] bg-white/[0.02] px-3.5 py-1 font-mono text-[10px] uppercase tracking-[0.14em] text-muted">
+          STATUS // AVAILABLE
+        </span>
+      </div>
+
+      <div className="mx-auto max-w-[1400px] px-4 py-10 sm:px-10 sm:py-14 lg:px-14 lg:py-20">
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
           {/* Left: Contact Info */}
           <div className="lg:col-span-5 flex flex-col justify-between">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent">
+              <p className="font-mono text-[10px] uppercase tracking-[0.15em] text-accent sm:text-[11px] sm:tracking-[0.16em]">
                 Get In Touch
               </p>
-              <h2 className="mt-2 font-serif text-3xl font-medium tracking-tight text-foreground sm:text-4xl">
-                Let&apos;s build something{" "}
-                <span className="text-accent">impactful</span>
+              <h2 className="mt-2.5 text-[1.75rem] font-bold uppercase leading-[1.08] tracking-[-0.02em] text-foreground sm:mt-3 sm:text-4xl">
+                Let&apos;s Build Something{" "}
+                <span className="text-accent">Impactful.</span>
               </h2>
               <p className="mt-4 text-sm leading-relaxed text-muted sm:text-base">
                 Available for full-time software engineering roles (open to
@@ -48,29 +56,29 @@ export function ContactSection() {
                 outsourcing engagements.
               </p>
 
-              <div className="mt-8 space-y-4">
+              <div className="mt-7 space-y-3.5 sm:mt-8 sm:space-y-4">
                 <a
                   href="mailto:gokulmittu01@gmail.com"
-                  className="flex items-center gap-3.5 text-sm text-foreground transition-colors hover:text-accent"
+                  className="flex items-center gap-3 text-sm text-foreground transition-colors hover:text-accent sm:gap-3.5"
                 >
-                  <span className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-border bg-surface/70 text-accent">
+                  <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/[0.1] bg-[#141417] text-accent">
                     <Mail className="h-4 w-4" />
                   </span>
-                  <span>gokulmittu01@gmail.com</span>
+                  <span className="break-all">gokulmittu01@gmail.com</span>
                 </a>
 
                 <a
                   href="tel:+919072239489"
-                  className="flex items-center gap-3.5 text-sm text-foreground transition-colors hover:text-accent"
+                  className="flex items-center gap-3 text-sm text-foreground transition-colors hover:text-accent sm:gap-3.5"
                 >
-                  <span className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-border bg-surface/70 text-accent">
+                  <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/[0.1] bg-[#141417] text-accent">
                     <Phone className="h-4 w-4" />
                   </span>
                   <span>+91 9072239489</span>
                 </a>
 
-                <div className="flex items-center gap-3.5 text-sm text-muted">
-                  <span className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-border bg-surface/70 text-accent">
+                <div className="flex items-center gap-3 text-sm text-muted sm:gap-3.5">
+                  <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/[0.1] bg-[#141417] text-accent">
                     <MapPin className="h-4 w-4" />
                   </span>
                   <span>Kerala, India · Open to Europe &amp; UAE</span>
@@ -78,12 +86,12 @@ export function ContactSection() {
               </div>
             </div>
 
-            <div className="mt-8 flex items-center gap-3">
+            <div className="mt-8 flex flex-wrap items-center gap-3">
               <a
                 href="https://github.com/Gokulgopan01"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full border border-border bg-background px-4 py-2 text-xs font-semibold text-foreground transition-colors hover:border-accent hover:text-accent"
+                className="inline-flex items-center gap-2 rounded-full border border-white/[0.12] bg-[#141417] px-4 py-2 font-mono text-xs font-medium uppercase tracking-[0.1em] text-foreground transition-colors hover:border-accent hover:text-accent"
               >
                 <GitHubIcon className="h-4 w-4" />
                 <span>GitHub</span>
@@ -92,7 +100,7 @@ export function ContactSection() {
                 href="https://linkedin.com/in/gokul-gopan-022b95235"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full border border-border bg-background px-4 py-2 text-xs font-semibold text-foreground transition-colors hover:border-accent hover:text-accent"
+                className="inline-flex items-center gap-2 rounded-full border border-white/[0.12] bg-[#141417] px-4 py-2 font-mono text-xs font-medium uppercase tracking-[0.1em] text-foreground transition-colors hover:border-accent hover:text-accent"
               >
                 <LinkedInIcon className="h-4 w-4" />
                 <span>LinkedIn</span>
@@ -104,13 +112,13 @@ export function ContactSection() {
           <div className="lg:col-span-7">
             <form
               onSubmit={handleSubmit}
-              className="rounded-3xl border border-border bg-surface/40 p-7 sm:p-9"
+              className="rounded-2xl border border-white/[0.09] bg-[#141417] p-5 sm:p-8 lg:p-9"
             >
-              <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5">
                 <div>
                   <label
                     htmlFor="contact-name"
-                    className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-muted"
+                    className="mb-1.5 block font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-muted sm:text-[11px]"
                   >
                     Your Name
                   </label>
@@ -121,13 +129,13 @@ export function ContactSection() {
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder="Alex Morgan"
-                    className="w-full rounded-xl border border-border bg-background px-4 py-3 text-sm text-foreground outline-none transition-colors focus:border-accent"
+                    className="w-full rounded-xl border border-white/[0.1] bg-[#0c0c0e] px-4 py-3 text-sm text-foreground placeholder:text-muted/60 outline-none transition-colors focus:border-accent"
                   />
                 </div>
                 <div>
                   <label
                     htmlFor="contact-email"
-                    className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-muted"
+                    className="mb-1.5 block font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-muted sm:text-[11px]"
                   >
                     Email Address
                   </label>
@@ -138,15 +146,15 @@ export function ContactSection() {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="alex@company.com"
-                    className="w-full rounded-xl border border-border bg-background px-4 py-3 text-sm text-foreground outline-none transition-colors focus:border-accent"
+                    className="w-full rounded-xl border border-white/[0.1] bg-[#0c0c0e] px-4 py-3 text-sm text-foreground placeholder:text-muted/60 outline-none transition-colors focus:border-accent"
                   />
                 </div>
               </div>
 
-              <div className="mt-5">
+              <div className="mt-4 sm:mt-5">
                 <label
                   htmlFor="contact-message"
-                  className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-muted"
+                  className="mb-1.5 block font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-muted sm:text-[11px]"
                 >
                   Project or Role Details
                 </label>
@@ -157,21 +165,21 @@ export function ContactSection() {
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
                   placeholder="Tell me about your project, timeline, or opportunity..."
-                  className="w-full resize-none rounded-xl border border-border bg-background px-4 py-3 text-sm text-foreground outline-none transition-colors focus:border-accent"
+                  className="w-full resize-none rounded-xl border border-white/[0.1] bg-[#0c0c0e] px-4 py-3 text-sm text-foreground placeholder:text-muted/60 outline-none transition-colors focus:border-accent"
                 />
               </div>
 
-              <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
+              <div className="mt-6 flex flex-col items-stretch justify-between gap-3 sm:flex-row sm:items-center sm:gap-4">
                 <button
                   type="submit"
-                  className="inline-flex items-center gap-2 rounded-full bg-accent px-7 py-3 text-sm font-semibold text-white shadow-[0_8px_24px_rgba(201,154,78,0.25)] transition-all hover:-translate-y-0.5 hover:bg-accent-hover cursor-pointer"
+                  className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-foreground px-7 py-3 text-xs font-semibold uppercase tracking-[0.1em] text-[#0c0c0e] transition-all hover:-translate-y-0.5 hover:bg-white sm:w-auto"
                 >
-                  <Send className="h-4 w-4" />
+                  <Send className="h-3.5 w-3.5" />
                   <span>Send Message</span>
                 </button>
 
                 {submitted && (
-                  <p className="inline-flex items-center gap-1.5 text-xs font-medium text-accent">
+                  <p className="inline-flex items-center justify-center gap-1.5 font-mono text-xs font-medium text-accent">
                     <CheckCircle2 className="h-4 w-4" />
                     <span>Opening your email client...</span>
                   </p>
@@ -183,8 +191,8 @@ export function ContactSection() {
       </div>
 
       {/* Footer */}
-      <footer className="mt-20 border-t border-border/70 pt-8">
-        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-6 text-xs text-muted sm:flex-row lg:px-10">
+      <footer className="border-t border-white/[0.08] py-7 sm:py-8">
+        <div className="mx-auto flex max-w-[1400px] flex-col items-center justify-between gap-3 px-4 text-center font-mono text-[11px] uppercase tracking-[0.1em] text-muted sm:flex-row sm:px-10 sm:text-left lg:px-14">
           <p>© 2026 Gokul Gopan. Crafted with Next.js &amp; Lenis.</p>
           <p>Software Engineer | Full Stack Developer</p>
         </div>

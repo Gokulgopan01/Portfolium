@@ -26,6 +26,11 @@
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
 }
 
+html {
+  overflow-x: hidden;
+  -webkit-text-size-adjust: 100%;
+}
+
 html.lenis,
 html.lenis body {
   height: auto;
@@ -56,4 +61,17 @@ body {
     linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
   background-size: 64px 64px;
+}
+
+/* Mobile (<= 450px) safeguards against overflow & tight spacing */
+@media (max-width: 450px) {
+  .bg-arch-grid {
+    background-size: 40px 40px;
+  }
+
+  h1,
+  h2,
+  h3 {
+    overflow-wrap: break-word;
+  }
 }

@@ -91,7 +91,7 @@ export function AboutSection() {
       className="relative border-b border-white/[0.08] bg-[#0c0c0e]"
     >
       {/* Top Architectural Header Strip */}
-      <div className="mx-auto flex max-w-[1400px] flex-wrap items-center justify-between gap-4 border-b border-white/[0.08] px-6 py-5 sm:px-10 lg:px-14">
+      <div className="mx-auto flex max-w-[1400px] flex-wrap items-center justify-between gap-3 border-b border-white/[0.08] px-4 py-4 sm:gap-4 sm:px-10 sm:py-5 lg:px-14">
         <div className="flex items-center gap-3">
           <span className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-foreground">
             About &amp; Capabilities
@@ -112,13 +112,13 @@ export function AboutSection() {
       {/* Row 1: Bio & Stats | What I Do */}
       <div className="mx-auto grid max-w-[1400px] grid-cols-1 border-b border-white/[0.08] lg:grid-cols-12 lg:divide-x lg:divide-white/[0.08]">
         {/* Left */}
-        <div className="lg:col-span-7 flex flex-col justify-between px-6 py-12 sm:px-10 lg:px-14 lg:py-16">
+        <div className="lg:col-span-7 flex flex-col justify-between px-4 py-10 sm:px-10 sm:py-12 lg:px-14 lg:py-16">
           <div>
-            <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-accent">
+            <p className="font-mono text-[10px] uppercase tracking-[0.15em] text-accent sm:text-[11px] sm:tracking-[0.16em]">
               Engineering Profile
             </p>
 
-            <h2 className="mt-4 text-3xl font-bold uppercase leading-[1.08] tracking-[-0.02em] text-foreground sm:text-4xl lg:text-[2.75rem]">
+            <h2 className="mt-3 text-[1.75rem] font-bold uppercase leading-[1.1] tracking-[-0.02em] text-foreground sm:mt-4 sm:text-4xl lg:text-[2.75rem] lg:leading-[1.08]">
               Bridging Ideas With{" "}
               <span className="text-accent">Scalable Technology.</span>
             </h2>
@@ -134,26 +134,26 @@ export function AboutSection() {
           </div>
 
           {/* Stats Strip */}
-          <div className="mt-10 grid grid-cols-1 gap-6 border-t border-white/[0.08] pt-8 sm:grid-cols-3">
+          <div className="mt-8 grid grid-cols-2 gap-5 border-t border-white/[0.08] pt-6 sm:mt-10 sm:grid-cols-3 sm:gap-6 sm:pt-8">
             <div>
-              <p className="font-mono text-2xl font-bold text-foreground">
+              <p className="font-mono text-xl font-bold text-foreground sm:text-2xl">
                 3.8+
               </p>
-              <p className="mt-1 font-mono text-[11px] uppercase tracking-[0.12em] text-muted">
+              <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.1em] text-muted sm:text-[11px] sm:tracking-[0.12em]">
                 Years Experience
               </p>
             </div>
-            <div className="sm:border-l sm:border-white/[0.08] sm:pl-6">
-              <p className="font-mono text-2xl font-bold text-foreground">6+</p>
-              <p className="mt-1 font-mono text-[11px] uppercase tracking-[0.12em] text-muted">
+            <div className="border-l border-white/[0.08] pl-5 sm:pl-6">
+              <p className="font-mono text-xl font-bold text-foreground sm:text-2xl">6+</p>
+              <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.1em] text-muted sm:text-[11px] sm:tracking-[0.12em]">
                 Client Engagements
               </p>
             </div>
-            <div className="sm:border-l sm:border-white/[0.08] sm:pl-6">
-              <p className="font-mono text-2xl font-bold text-accent">
+            <div className="col-span-2 border-t border-white/[0.08] pt-4 sm:col-span-1 sm:border-l sm:border-t-0 sm:pl-6 sm:pt-0">
+              <p className="font-mono text-xl font-bold text-accent sm:text-2xl">
                 AWS &amp; Docker
               </p>
-              <p className="mt-1 font-mono text-[11px] uppercase tracking-[0.12em] text-muted">
+              <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.1em] text-muted sm:text-[11px] sm:tracking-[0.12em]">
                 Cloud Expertise
               </p>
             </div>
@@ -161,7 +161,7 @@ export function AboutSection() {
         </div>
 
         {/* Right: What I Do */}
-        <div className="lg:col-span-5 flex flex-col justify-between bg-[#101013] px-6 py-12 sm:px-10 lg:px-12 lg:py-16">
+        <div className="lg:col-span-5 flex flex-col justify-between border-t border-white/[0.08] bg-[#101013] px-4 py-10 sm:px-10 sm:py-12 lg:border-t-0 lg:px-12 lg:py-16">
           <div>
             <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted">
               What I Do
@@ -204,7 +204,7 @@ export function AboutSection() {
       </div>
 
       {/* Row 2: Tech Stack Card + Technical Skills Grid */}
-      <div className="mx-auto grid max-w-[1400px] grid-cols-1 gap-10 px-6 py-12 sm:px-10 lg:grid-cols-[360px_1fr] lg:px-14 lg:py-16">
+      <div className="mx-auto grid max-w-[1400px] grid-cols-1 gap-8 px-4 py-10 sm:gap-10 sm:px-10 sm:py-12 lg:grid-cols-[360px_1fr] lg:px-14 lg:py-16">
         {/* Core Tech Stack Card */}
         <div className="rounded-2xl border border-white/[0.09] bg-[#141417] p-6">
           <div className="flex items-center justify-between border-b border-white/[0.08] pb-4">

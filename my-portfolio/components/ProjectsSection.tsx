@@ -186,7 +186,7 @@ const TONE_GLOW: Record<Tone, string> = {
 function PreviewFrame({ project }: { project: ProjectItem }) {
   return (
     <div
-      className={`relative mt-5 h-44 w-full overflow-hidden rounded-xl border border-white/[0.08] bg-gradient-to-br ${TONE_GLOW[project.tone]}`}
+      className={`relative mt-4 h-40 w-full overflow-hidden rounded-xl border border-white/[0.08] bg-gradient-to-br sm:mt-5 sm:h-44 ${TONE_GLOW[project.tone]}`}
     >
       {project.image ? (
         <Image
@@ -246,7 +246,7 @@ function ProjectCard({
   const stackLine = project.stack.map((k) => TECH[k].label).join(" · ");
 
   return (
-    <article className="group flex flex-col justify-between rounded-2xl border border-white/[0.09] bg-[#141417] p-6 transition-all duration-300 hover:-translate-y-1 hover:border-accent/45 hover:bg-[#17171b]">
+    <article className="group flex flex-col justify-between rounded-2xl border border-white/[0.09] bg-[#141417] p-4 transition-all duration-300 hover:-translate-y-1 hover:border-accent/45 hover:bg-[#17171b] sm:p-6">
       <div>
         {/* Card Header: 01 / PROJECT TITLE + Uppercase Mono Stack */}
         <div className="flex items-start justify-between gap-3">
@@ -349,7 +349,7 @@ export function ProjectsSection() {
       className="relative border-b border-white/[0.08] bg-[#0c0c0e]"
     >
       {/* Top Architectural Header Strip (matching Selected Works reference) */}
-      <div className="mx-auto flex max-w-[1400px] flex-wrap items-center justify-between gap-4 border-b border-white/[0.08] px-6 py-5 sm:px-10 lg:px-14">
+      <div className="mx-auto flex max-w-[1400px] flex-wrap items-center justify-between gap-3 border-b border-white/[0.08] px-4 py-4 sm:gap-4 sm:px-10 sm:py-5 lg:px-14">
         <div className="flex items-center gap-3">
           <span className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-foreground">
             Selected Works
@@ -367,14 +367,14 @@ export function ProjectsSection() {
         </div>
       </div>
 
-      <div className="mx-auto max-w-[1400px] px-6 py-12 sm:px-10 lg:px-14 lg:py-16">
+      <div className="mx-auto max-w-[1400px] px-4 py-10 sm:px-10 sm:py-12 lg:px-14 lg:py-16">
         {/* Intro Row */}
-        <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+        <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
           <div>
-            <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-accent">
+            <p className="font-mono text-[10px] uppercase tracking-[0.15em] text-accent sm:text-[11px] sm:tracking-[0.16em]">
               Portfolio Archive
             </p>
-            <h2 className="mt-3 text-3xl font-bold uppercase tracking-[-0.02em] text-foreground sm:text-4xl lg:text-[2.75rem]">
+            <h2 className="mt-2.5 text-[1.75rem] font-bold uppercase tracking-[-0.02em] text-foreground sm:mt-3 sm:text-4xl lg:text-[2.75rem]">
               Featured <span className="text-accent">Projects.</span>
             </h2>
           </div>

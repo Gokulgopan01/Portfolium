@@ -51,14 +51,14 @@ export function Navbar() {
           : "bg-[#0c0c0e]/75 backdrop-blur-sm"
       }`}
     >
-      <nav className="mx-auto flex max-w-[1400px] items-center justify-between px-6 py-4 lg:px-10">
+      <nav className="mx-auto flex max-w-[1400px] items-center justify-between px-4 py-3.5 sm:px-6 sm:py-4 lg:px-10">
         {/* Left: Brand + Availability Pill */}
         <div className="flex items-center gap-4">
           <button
             type="button"
             onClick={() => handleNavClick("home")}
             aria-label="Gokul Gopan Home"
-            className="text-left text-sm font-bold uppercase tracking-[0.08em] text-foreground transition-colors hover:text-accent cursor-pointer"
+            className="text-left text-xs font-bold uppercase tracking-[0.08em] text-foreground transition-colors hover:text-accent cursor-pointer sm:text-sm"
           >
             Gokul Gopan
           </button>
