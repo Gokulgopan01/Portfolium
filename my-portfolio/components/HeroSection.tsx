@@ -6,7 +6,7 @@ import { GitHubIcon, LinkedInIcon } from "./BrandIcons";
 import { useLenisScroll } from "./LenisProvider";
 
 const PHOTO_SRC = "/images/gokul.png";
-const CV_SRC = "/Gokul_Gopan_CV.pdf";
+const CV_SRC = "/CV/Gokul_Gopan_Resume.pdf";
 
 export function HeroSection() {
   const { scrollTo } = useLenisScroll();
@@ -47,7 +47,7 @@ export function HeroSection() {
 
               <a
                 href={CV_SRC}
-                download
+                download="Gokul_Gopan_Resume.pdf"
                 className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-white/[0.16] bg-white/[0.03] px-6 py-3 text-xs font-semibold uppercase tracking-[0.1em] text-foreground transition-all duration-200 hover:-translate-y-0.5 hover:border-white/35 hover:bg-white/[0.06] sm:w-auto"
               >
                 <span>Download CV</span>

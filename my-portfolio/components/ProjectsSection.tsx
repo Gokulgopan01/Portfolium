@@ -359,7 +359,7 @@ export function ProjectsSection() {
 
         <div className="flex items-center gap-2.5">
           <span className="rounded-full border border-white/[0.09] bg-white/[0.02] px-3.5 py-1 font-mono text-[10px] uppercase tracking-[0.14em] text-muted">
-            EST // 2022
+            FROM // 2024
           </span>
           <span className="rounded-full border border-white/[0.09] bg-white/[0.02] px-3.5 py-1 font-mono text-[10px] uppercase tracking-[0.14em] text-muted">
             STACK // FULL-STACK
